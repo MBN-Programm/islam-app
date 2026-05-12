@@ -195,3 +195,161 @@ font-size:35px;
 background:#1d5c3a;
     
 }
+
+/* MOBILE APP DESIGN */
+
+@media (max-width: 768px){
+
+    body{
+    
+    margin:0;
+    padding:0;
+    
+    overflow-x:hidden;
+    
+    font-size:18px;
+    
+    }
+    
+    /* Header */
+    
+    header{
+    
+    padding:15px;
+    
+    }
+    
+    /* Navigation */
+    
+    nav{
+    
+    display:flex;
+    justify-content:space-around;
+    gap:8px;
+    
+    padding:10px;
+    
+    position:sticky;
+    top:0;
+    
+    z-index:999;
+    
+    }
+    
+    nav button{
+    
+    flex:1;
+    
+    padding:14px;
+    
+    border-radius:15px;
+    
+    font-size:16px;
+    
+    }
+    
+    /* Gebetszeiten */
+    
+    .times{
+    
+    display:grid;
+    
+    grid-template-columns:1fr 1fr;
+    
+    gap:12px;
+    
+    padding:10px;
+    
+    }
+    
+    .times div{
+    
+    padding:18px;
+    
+    border-radius:15px;
+    
+    font-size:18px;
+    
+    }
+    
+    /* Countdown */
+    
+    #countdownBox{
+    
+    padding:18px;
+    
+    margin:15px;
+    
+    border-radius:15px;
+    
+    }
+    
+    /* Wetter */
+    
+    #weather{
+    
+    font-size:18px;
+    
+    margin-top:10px;
+    
+    }
+    
+    /* Karten */
+    
+    #map{
+    
+    height:65vh;
+    
+    width:100%;
+    
+    border-radius:0;
+    
+    }
+    
+    /* Tasbih */
+    
+    #tasbihCounter{
+    
+    width:220px;
+    height:220px;
+    
+    font-size:80px;
+    
+    }
+    
+    .tasbihBtn{
+    
+    width:140px;
+    height:140px;
+    
+    font-size:40px;
+    
+    }
+    
+    /* Selects */
+    
+    select{
+    
+    width:90%;
+    
+    padding:15px;
+    
+    font-size:18px;
+    
+    border-radius:12px;
+    
+    }
+    
+    /* Buttons allgemein */
+    
+    button{
+    
+    padding:14px 18px;
+    
+    font-size:17px;
+    
+    border-radius:14px;
+    
+    }
+    
+}
