@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Islam App</title>
+        
+<link rel="stylesheet" href="style.css">
+        
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+        
+</head>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b1220">
+
+<body>
+
+<header>
+
+<h1>🕌 Islam App</h1>
+
+<div id="datetime">
+<div id="clock"></div>
+
+<div id="ramadanBox" class="ramadan hidden">
+
+<h2>🌙 Ramadan Mubarak</h2>
+    
+<p id="ramadanDays"></p>
+    
+<p id="iftarCountdown"></p>
+<p id="suhoorCountdown"></p>
+
+
+</div>
+
+<div id="date"></div>
+<div id="hijri"></div>
+</div>
+
+</header>
+
+
+<nav>
+
+<button onclick="showTab('prayer')">Gebetszeiten</button>
+<button onclick="showTab('qibla')">Qibla Kompass</button>
+<button onclick="showTab('mosques')">Moscheen</button>
+<button onclick="showTab('tasbih')">Tasbih</button> 
+
+</nav>
+
+
+<section id="weather">
+🌤 Wetter: <span id="temp">-</span>°C
+</section>
+
+
+<!-- GEBETSZEITEN -->
+
+<section id="prayer" class="tab">
+
+<div id="setupScreen">
+
+<h3>Standort wählen</h3>
+
+<button onclick="chooseGPS()">📍 GPS benutzen</button>
+<button onclick="showCitySelect()">🏙 Stadt auswählen</button>
+
+</div>
+
+
+<div id="cityScreen" class="hidden">
+
+<h3>Stadt auswählen</h3>
+
+<select id="citySelect" onchange="cityChanged()">
+
+<option value="">Stadt wählen</option>
+
+<option value="Berlin">Berlin</option>
+<option value="Hamburg">Hamburg</option>
+<option value="München">München</option>
+<option value="Köln">Köln</option>
+<option value="Frankfurt">Frankfurt</option>
+<option value="Stuttgart">Stuttgart</option>
+<option value="Düsseldorf">Düsseldorf</option>
+<option value="Dortmund">Dortmund</option>
+<option value="Essen">Essen</option>
+<option value="Bremen">Bremen</option>
+<option value="Leipzig">Leipzig</option>
+<option value="Dresden">Dresden</option>
+<option value="Hannover">Hannover</option>
+<option value="Nürnberg">Nürnberg</option>
+<option value="Bonn">Bonn</option>
+<option value="Münster">Münster</option>
+
+</select>
+
+<br><br>
+
+<button onclick="confirmCity()">Weiter</button>
+<button onclick="backToStart()">⬅ Zurück</button>
+
+</div>
+
+
+
+<div id="methodScreen" class="hidden">
+
+<h3>Methode auswählen</h3>
+
+<select id="method">
+
+<option value="3">Muslim World League</option>
+<option value="2">ISNA</option>
+<option value="4">Umm Al-Qura</option>
+<option value="5">Egypt</option>
+
+</select>
+
+<br><br>
+
+<button onclick="loadPrayerTimes()">Gebetszeiten laden</button>
+<button onclick="backToStart()">⬅ Zurück</button>
+
+</div>
+
+
+
+<div id="prayerContent" class="hidden">
+
+<button onclick="backToStart()">⬅ Standort ändern</button>
+
+<div id="countdownBox">
+
+Nächstes Gebet:
+
+<h2 id="nextPrayer"></h2>
+
+<p id="countdown"></p>
+
+</div>
+
+<div id="times" class="times"></div>
+
+</div>
+
+</section>
+
+
+
+<!-- QIBLA -->
+
+<section id="qibla" class="tab hidden">
+
+<h2>Qibla Kompass</h2>
+
+<div class="compass">
+
+<div class="dir n">N</div>
+<div class="dir s">S</div>
+<div class="dir e">O</div>
+<div class="dir w">W</div>
+
+<div id="needle"></div>
+<div id="kaaba">🕋</div>
+
+</div>
+
+<p id="qiblaDeg"></p>
+
+</section>
+
+<section id="mosques" class="tab hidden">
+
+<h2>Moscheen in der Nähe</h2>
+    
+    
+<div id="map"></div>
+    
+<div id="mosqueList"></div>
+    
+</section>
+
+<section id="tasbih" class="tab hidden">
+
+<h2>📿 Tasbih / Dhikr</h2>
+    
+<select id="dhikrSelect">
+    
+<option value="Subhanallah">SubhanAllah</option>
+<option value="Alhamdulillah">Alhamdulillah</option>
+<option value="Allahu Akbar">Allahu Akbar</option>
+<option value="La ilaha illallah">La ilaha illallah</option>
+<option value="Astaghfirullah">Astaghfirullah</option>
+    
+</select>
+    
+<h3 id="currentDhikr">SubhanAllah</h3>
+    
+<div id="tasbihCounter">0</div>
+    
+<button onclick="incrementTasbih()" class="tasbihBtn">
++1
+</button>
+    
+<br><br>
+    
+<button onclick="resetTasbih()">
+Reset
+</button>
+    
+</section>
+
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
